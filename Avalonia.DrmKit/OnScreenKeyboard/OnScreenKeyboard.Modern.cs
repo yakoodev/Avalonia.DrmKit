@@ -194,7 +194,7 @@ namespace Avalonia.DrmKit.OnScreenKeyboard
                 OnScreenKeyboardLayouts.Shift => (Icon(IconShift, filled: upper), "Shift"),
                 OnScreenKeyboardKeys.Hide => (WithIcon(OnScreenKeyboardLabels.Hide, IconChevronDown, iconFirst: true), OnScreenKeyboardLabels.Hide),
                 OnScreenKeyboardKeys.Enter => (WithIcon(OnScreenKeyboardLabels.Done, IconCheck, iconFirst: false), OnScreenKeyboardLabels.Done),
-                OnScreenKeyboardKeys.Cancel => (Wrapped(OnScreenKeyboardLabels.CancelChanges), OnScreenKeyboardLabels.CancelChanges),
+                OnScreenKeyboardKeys.Cancel => (CaptionContent(OnScreenKeyboardLabels.CancelChanges), OnScreenKeyboardLabels.CancelChanges),
                 OnScreenKeyboardLayouts.Symbols => (OnScreenKeyboardText.Symbols, OnScreenKeyboardText.Symbols),
                 OnScreenKeyboardLayouts.Letters => (OnScreenKeyboardText.Letters(layout), OnScreenKeyboardText.Letters(layout)),
                 OnScreenKeyboardLayouts.Language => (layout == "ru" ? "EN" : "RU", layout == "ru" ? "EN" : "RU"),
@@ -221,18 +221,14 @@ namespace Avalonia.DrmKit.OnScreenKeyboard
                 btn.IsEnabled = false;
                 btn.Classes.Add("off");
             }
+            // A long caption («Отменить изменения») wraps to the key width and, if two lines still do not fit
+            // the key height, is scaled down. A plain wrapping TextBlock lost its second line on large fonts:
+            // at 1.6x the key read «Отменить» (IProSimulator #146).
+            FitCaption(btn);
             AutomationProperties.SetName(btn, name);
             btn.Click += (_, __) => HandleKey(token);
             return btn;
         }
-
-        private static Control Wrapped(string text) => new TextBlock
-        {
-            Text = text,
-            TextWrapping = TextWrapping.Wrap,
-            TextAlignment = TextAlignment.Center,
-            VerticalAlignment = VerticalAlignment.Center,
-        };
 
         private static Control WithIcon(string text, Geometry icon, bool iconFirst)
         {
