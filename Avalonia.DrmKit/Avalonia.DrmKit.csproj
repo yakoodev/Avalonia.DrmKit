@@ -6,7 +6,7 @@
 
 		<!-- ВАЖНО: PackageId без префикса Avalonia.* -->
 		<PackageId>DrmKit.Avalonia</PackageId>
-		<Version>12.1.2-proto.1</Version>
+		<Version>12.2.1</Version>
 
 		<Authors>bezdar-yakoo</Authors>
 
@@ -32,6 +32,11 @@
 
 		<PackageIcon>icon.png</PackageIcon>
 		<PackageReleaseNotes>
+			12.2.1: built against Avalonia 12.2.1 (was 12.0.4); the package
+			version now matches the Avalonia version it is built against.
+			On-screen keyboard, new digit pads: the "Undo changes" key keeps its
+			whole caption at a large application font scale (the second line
+			was cut off).
 			12.1.1: the field under the on-screen keyboard is now lifted by the
 			right amount. The lift was measured before the layout pass and came
 			out random: on an 800x600 screen the digit pad covered half of the
@@ -71,10 +76,10 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="Avalonia" Version="12.0.4" />
-		<PackageReference Include="Avalonia.Desktop" Version="12.0.4" />
-		<PackageReference Include="Avalonia.Fonts.Inter" Version="12.0.4" />
-		<PackageReference Include="Avalonia.LinuxFramebuffer" Version="12.0.4" />
+		<PackageReference Include="Avalonia" Version="12.2.1" />
+		<PackageReference Include="Avalonia.Desktop" Version="12.2.1" />
+		<PackageReference Include="Avalonia.Fonts.Inter" Version="12.2.1" />
+		<PackageReference Include="Avalonia.LinuxFramebuffer" Version="12.2.1" />
 		<PackageReference Include="ReactiveUI.Avalonia" Version="12.0.3" />
 		<PackageReference Include="Microsoft.SourceLink.GitHub" Version="10.0.300" PrivateAssets="All" />
 	</ItemGroup>

@@ -73,7 +73,7 @@ dotnet add package DrmKit.Avalonia
 
 - Linux с устройствами `/dev/dri/card*` (DRM) и `/dev/input/event*`;
 - пользователь в группах `video` и `input`;
-- .NET 8, Avalonia 11 (рекомендуется).
+- .NET 8 или новее, Avalonia 12.2 (версия пакета совпадает с версией Avalonia, под которую он собран).
 
 ### Как подключить к своему проекту
 

@@ -4,6 +4,18 @@ All notable changes to this project are documented in this file.
 
 The format follows Keep a Changelog and SemVer.
 
+## [12.2.1] - 2026-12-07
+### Changed
+- Built against Avalonia 12.2.1 (was 12.0.4). The package version now matches the Avalonia version it is built
+  against, so the version jumps from 12.1.1 to 12.2.1.
+- CI builds with the .NET 10 SDK: the source generators of Avalonia 12.2 are built against Roslyn 4.14, which the
+  .NET 8 SDK does not have. The package itself still targets net8.0.
+### Fixed
+- New digit keyboards: the «Undo changes» key is one row high, and at a large application font scale its
+  caption lost the second line (at 1.6× the key read «Отменить» instead of «Отменить изменения»). The caption now
+  wraps to the key width and, if it still does not fit, is scaled down (never up) — the same way as on the
+  classic keyboard. At 1.0× nothing changes.
+
 ## [12.1.1] - 2026-11-24
 ### Fixed
 - `KeyboardOverlay`: the field under the keyboard was lifted by a random amount, so the keyboard could still
