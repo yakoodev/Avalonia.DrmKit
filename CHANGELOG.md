@@ -4,7 +4,8 @@ All notable changes to this project are documented in this file.
 
 The format follows Keep a Changelog and SemVer.
 
-## [Unreleased]
+## [12.2.2] - 2026-12-29
+Built against Avalonia 12.2.1, as 12.2.1 was: this is a DrmKit-only release.
 ### Added
 - `FileExplorer.ShowAsync(owner, options)`: a touch file explorer over the application window, for devices without
   a system one. Table, tiles and two panes; back/forward/up, path bar, places and flash drives, search, sorting,
