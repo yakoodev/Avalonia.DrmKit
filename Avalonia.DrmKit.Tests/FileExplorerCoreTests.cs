@@ -285,6 +285,22 @@ public sealed class FileExplorerCoreTests : IDisposable
     }
 
     [Fact]
+    public async Task Filter_and_names_of_the_app()
+    {
+        Put("1", "a", "ride1", "x.csv"); Put("1", "a", "Icons", "x.csv");
+        var options = Options();
+        options.Filter = p => !p.Contains("Icons");
+        options.DisplayName = p => p.EndsWith("ride1") ? "29 декабря" : null;
+        var pane = Pane(options);
+        await pane.OpenAsync(P("a"));
+        Assert.Equal("29 декабря", Assert.Single(pane.Items).Name);
+        await pane.SearchAsync("x.c");
+        Assert.Equal("ride1", Assert.Single(pane.Items).Location);
+        await pane.SearchAsync("декаб");
+        Assert.Single(pane.Items);
+    }
+
+    [Fact]
     public async Task Selection_range_and_reload()
     {
         for (var i = 1; i <= 5; i++) Put("1", "a", i + ".txt");

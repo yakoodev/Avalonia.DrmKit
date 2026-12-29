@@ -22,7 +22,7 @@ public sealed partial class FileExplorerView : UserControl
     private IReadOnlyList<FileExplorerDrive> _drives = Array.Empty<FileExplorerDrive>();
     private FilePane _active;
     private FileExplorerLayout _layout;
-    private bool _started, _readingDrives, _settingSearch;
+    private bool _started, _readingDrives, _settingSearch, _byTouch;
 
     /// <summary>For the designer.</summary>
     public FileExplorerView() : this(new FileExplorerOptions()) { }
@@ -51,14 +51,15 @@ public sealed partial class FileExplorerView : UserControl
         SetTexts();
         SetLayout(options.Mode == FileExplorerMode.Browse || options.Layout != FileExplorerLayout.TwoPanes ? options.Layout : FileExplorerLayout.Table);
         Main.SizeChanged += (_, _) => FitWidth();
+        CrumbScroll.SizeChanged += (_, _) => FitCrumbs();
         AddHandler(KeyDownEvent, OnKey);
         _drivesTimer.Tick += (_, _) => _ = ReadDrivesAsync();
         _searchTimer.Tick += (_, _) => { _searchTimer.Stop(); _ = _active.Model.SearchAsync(SearchBox.Text ?? string.Empty); };
+        AddHandler(PointerPressedEvent, (_, e) => _byTouch = e.Pointer.Type == PointerType.Touch, RoutingStrategies.Tunnel, true);
         SearchBox.TextChanged += (_, _) =>
         {
             SearchClear.IsVisible = !string.IsNullOrEmpty(SearchBox.Text);
-            // The place of the button is given to the hint while there is nothing to clear.
-            SearchBox.Padding = new Thickness(44, 0, SearchClear.IsVisible ? 40 : 6, 0);
+            SearchIcon.IsVisible = !SearchClear.IsVisible;
             if (_settingSearch)
                 return;
             _searchTimer.Stop();
@@ -195,6 +196,7 @@ public sealed partial class FileExplorerView : UserControl
         SearchBox.Text = _active.Model.Filter;
         _settingSearch = false;
         SearchClear.IsVisible = _active.Model.Filter.Length > 0;
+        SearchIcon.IsVisible = !SearchClear.IsVisible;
     }
 
     /// <summary>The place or the drive the path lies in.</summary>
@@ -255,7 +257,28 @@ public sealed partial class FileExplorerView : UserControl
             Crumbs.Children.Add(button);
         }
 
-        Dispatcher.UIThread.Post(() => CrumbScroll.Offset = new Vector(Math.Max(0, CrumbScroll.Extent.Width - CrumbScroll.Viewport.Width), 0), DispatcherPriority.Loaded);
+        FitCrumbs();
+        Dispatcher.UIThread.Post(FitCrumbs, DispatcherPriority.Loaded);
+    }
+
+    /// <summary>The first folders of a long path are hidden whole, so that no half of a word is left at the edge.</summary>
+    private void FitCrumbs()
+    {
+        var room = CrumbScroll.Viewport.Width;
+        if (room <= 0)
+            return;
+        foreach (var child in Crumbs.Children)
+        {
+            child.IsVisible = true;
+            child.Measure(Size.Infinity);
+        }
+
+        var need = Crumbs.Children.Sum(c => c.DesiredSize.Width);
+        for (var i = 0; i < Crumbs.Children.Count - 1 && need > room; i++)
+        {
+            need -= Crumbs.Children[i].DesiredSize.Width;
+            Crumbs.Children[i].IsVisible = false;
+        }
     }
 
     private void ShowPlace(FilePane pane)

@@ -185,10 +185,11 @@
             </Grid>
           </Border>
           <Panel Grid.Column="4" x:Name="SearchHost" Width="250">
-            <TextBox x:Name="SearchBox" Height="48" MinHeight="48" FontSize="18" Padding="44,0,6,0" CornerRadius="10" VerticalContentAlignment="Center"
+            <TextBox x:Name="SearchBox" Height="48" MinHeight="48" FontSize="18" Padding="12,0,44,0" CornerRadius="10" VerticalContentAlignment="Center"
                      Foreground="{DynamicResource Fx.Text}" Background="{DynamicResource Fx.Panel}" BorderBrush="{DynamicResource Fx.Border}" BorderThickness="1"
                      osk:KeyboardOverlay.IsEnabled="True"/>
-            <fx:FxIcon Classes="fx-dim-icon" Glyph="Search" HorizontalAlignment="Left" Margin="12,0,0,0" IsHitTestVisible="False"/>
+            <!-- On the right: the application may have its own text box template with its own left margin of the placeholder. -->
+            <fx:FxIcon x:Name="SearchIcon" Classes="fx-dim-icon" Glyph="Search" HorizontalAlignment="Right" Margin="0,0,12,0" IsHitTestVisible="False"/>
             <Button x:Name="SearchClear" Classes="fx sq" Width="40" HorizontalAlignment="Right" IsVisible="False" Click="OnSearchClear"><fx:FxIcon Glyph="Close" Width="18" Height="18"/></Button>
           </Panel>
           <Button x:Name="CloseButton" Grid.Column="5" Classes="fx sq" Click="OnClose"><fx:FxIcon Glyph="Close"/></Button>

@@ -80,7 +80,7 @@ internal sealed partial class FilePane : UserControl
         var width = Bounds.Width;
         if (width <= 0)
             return;
-        (ShowDate, ShowType) = (width >= 520, width >= 690);
+        (ShowDate, ShowType) = (width >= 520, width >= 800);
         (SortModified.IsVisible, SortType.IsVisible) = (ShowDate, ShowType);
         var columns = Math.Max(1, (int)((width - 14) / 150));
         TileWidth = Math.Floor((width - 14) / columns);

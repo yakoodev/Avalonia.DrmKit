@@ -1,3 +1,4 @@
+using Avalonia.DrmKit.OnScreenKeyboard;
 using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.DrmKit.FileExplorer;
@@ -42,7 +43,7 @@ public sealed class FileExplorerViewTests : IDisposable
         Access = access,
         RemovableAccess = FileExplorerAccess.All,
         Strings = FileExplorerStrings.Russian,
-        Drives = () => new[] { new FileExplorerDrive("Флешка", Flash(), true, 31_000_000_000, 26_000_000_000) },
+        Drives = () => new[] { new FileExplorerDrive("Флэшка", Flash(), true, 31_000_000_000, 26_000_000_000) },
         Eject = _ => Task.FromResult<string?>(null),
     };
 
@@ -325,11 +326,11 @@ public sealed class FileExplorerViewTests : IDisposable
         options.Drives = () => there ? drives() : Array.Empty<FileExplorerDrive>();
         Run(options, async () =>
         {
-            await Tap("Флешка");
+            await Tap("Флэшка");
             Assert.Equal(Flash(), _view.ActivePane.Model.CurrentPath);
             there = false;
             await Until(() => _view.ActivePane.Model.CurrentPath == Rides());
-            Assert.False(Has("Флешка"));
+            Assert.False(Has("Флэшка"));
         });
     }
 
@@ -341,7 +342,7 @@ public sealed class FileExplorerViewTests : IDisposable
         options.Eject = _ => { openWhileEjecting = _view.ActivePane.Model.CurrentPath; return Task.FromResult<string?>(null); };
         Run(options, async () =>
         {
-            await Tap("Флешка");
+            await Tap("Флэшка");
             await Tap("Извлечь");
             Assert.Equal(Rides(), openWhileEjecting);
             Shot("10-ejected");
@@ -388,4 +389,21 @@ public sealed class FileExplorerViewTests : IDisposable
             Assert.True(_view.DialogShown);
         }, width, height);
     }
+
+    [Fact]
+    public void The_keyboard_opens_with_the_name_dialog_after_a_touch_only() => Run(Options(), async () =>
+    {
+        await OpenRide();
+        await Tap("NewFolderButton");
+        Assert.False(KeyboardOverlay.GetOpenOnProgrammaticFocus(NameBox()));
+        await Key(PhysicalKey.Escape);
+
+        var at = Center(Find<Button>("NewFolderButton"));
+        _window.TouchEnd(_window.TouchBegin(at), at);
+        await Settle();
+        Assert.True(KeyboardOverlay.GetOpenOnProgrammaticFocus(NameBox()));
+
+        TextBox NameBox() => _view.GetVisualDescendants().OfType<TextBox>().First(b => b.Name != "SearchBox");
+    });
+
 }

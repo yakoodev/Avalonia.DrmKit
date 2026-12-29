@@ -219,7 +219,7 @@ internal sealed class FilePaneModel
             foreach (var child in children)
             {
                 // A link may lead in a circle or out of the allowed folders.
-                if (child is DirectoryInfo sub && child.LinkTarget is null && (_options.ShowHidden || !IsHidden(child)))
+                if (child is DirectoryInfo sub && child.LinkTarget is null && (_options.ShowHidden || !IsHidden(child)) && _options.Filter?.Invoke(child.FullName) != false)
                     queue.Enqueue(sub);
                 if (!IsShown(child) || found.Count >= SearchLimit)
                     continue;
@@ -238,6 +238,8 @@ internal sealed class FilePaneModel
     private bool IsShown(FileSystemInfo info)
     {
         if (!_options.ShowHidden && IsHidden(info) || info.Name.EndsWith(FileOperations.PartSuffix, StringComparison.Ordinal))
+            return false;
+        if (_options.Filter?.Invoke(info.FullName) == false)
             return false;
         // A link out of the allowed folders cannot be opened, so it is not shown.
         if (info.LinkTarget is not null && !_rules.CanOpen(info.FullName))

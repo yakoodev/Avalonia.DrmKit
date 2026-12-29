@@ -233,6 +233,8 @@ public sealed partial class FileExplorerView
     {
         var box = new TextBox { Text = name, FontSize = 20, MinHeight = 54, MinWidth = 380, VerticalContentAlignment = VerticalAlignment.Center, MaxLength = 200 };
         KeyboardOverlay.SetIsEnabled(box, true);
+        // Came here by finger: the keyboard is needed at once, without one more touch of the field.
+        KeyboardOverlay.SetOpenOnProgrammaticFocus(box, _byTouch);
         OnScreenKeyboardField.SetTitle(box, title);
         AutomationProperties.SetName(box, title);
         var error = Text(string.Empty, "fx-error", "fx-small");

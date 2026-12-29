@@ -108,13 +108,16 @@ public sealed class FileExplorerOptions
     /// <summary>Newest, largest or Z first.</summary>
     public bool SortDescending { get; set; }
 
+    /// <summary>Which files and folders are shown (<c>true</c> — shown); <c>null</c> — all of them.</summary>
+    public Func<string, bool>? Filter { get; set; }
+
     /// <summary>A readable name for a path («29 December, 14:38» instead of a folder key); <c>null</c> — the file name.</summary>
     public Func<string, string?>? DisplayName { get; set; }
 
     /// <summary>Flash drives and disks; <c>null</c> — found by the explorer (removable disks on Windows, mounts under /media, /run/media and /mnt on Linux).</summary>
     public Func<IEnumerable<FileExplorerDrive>>? Drives { get; set; }
 
-    /// <summary>Unmounts a flash drive; returns <c>null</c> when it may be pulled out, or what went wrong. Without it there is no eject button.</summary>
+    /// <summary>Unmounts a flash drive; returns <c>null</c> when it may be pulled out, or what went wrong (may be empty). Without it there is no eject button.</summary>
     public Func<FileExplorerDrive, Task<string?>>? Eject { get; set; }
 
     /// <summary>Size of everything on the explorer screen: 1.25 — a quarter larger. Pass the font scale of your app here.</summary>

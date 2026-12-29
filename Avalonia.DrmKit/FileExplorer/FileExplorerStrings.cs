@@ -121,8 +121,8 @@ public sealed class FileExplorerStrings
     public static FileExplorerStrings Russian { get; } = new()
     {
         Culture = CultureInfo.GetCultureInfo("ru-RU"),
-        QuickAccess = "Быстрый доступ", Drives = "Диски", Disk = "Диск", FlashDrive = "Флешка", Eject = "Извлечь",
-        Ejected = "Флешку можно вынимать", EjectFailed = "Не удалось извлечь флешку", EjectBusy = "Подождите, пока закончится копирование",
+        QuickAccess = "Быстрый доступ", Drives = "Диски", Disk = "Диск", FlashDrive = "Флэшка", Eject = "Извлечь",
+        Ejected = "Флэшку можно вынимать", EjectFailed = "Не удалось извлечь флэшку", EjectBusy = "Подождите, пока закончится копирование",
         Search = "Поиск в папке", NewFolder = "Папка", NewFolderTitle = "Новая папка", Create = "Создать", Open = "Открыть",
         Cut = "Вырезать", Copy = "Копировать", Paste = "Вставить", Rename = "Переименовать", Delete = "Удалить", Properties = "Свойства",
         SelectAll = "Выбрать всё", ClearSelection = "Снять выбор", Refresh = "Обновить", Back = "Назад", Forward = "Вперёд", Up = "Вверх",
@@ -145,7 +145,7 @@ public sealed class FileExplorerStrings
         ChooseFolder = "Выберите папку", NameEmpty = "Введите имя", NameBadChars = "Нельзя использовать знаки \\ / : * ? \" < > |",
         NameTooLong = "Имя слишком длинное", NameTaken = "Такое имя уже есть", NameReserved = "Такое имя использовать нельзя",
         ErrorNoAccess = "нет прав", ErrorNoSpace = "не хватает места", ErrorNeedSpace = "Не хватает места: нужно ещё {0}",
-        ErrorReadOnly = "диск защищён от записи", ErrorTooLarge = "файл слишком большой для этой флешки",
+        ErrorReadOnly = "диск защищён от записи", ErrorTooLarge = "файл слишком большой для этой флэшки",
         ErrorIntoItself = "папку нельзя положить в неё саму", ErrorMissing = "не найдено, возможно, уже удалено",
         ErrorLink = "это ссылка, она не копируется", ErrorFolderAndFile = "файл и папка называются одинаково",
         SizeUnits = new[] { "Б", "КБ", "МБ", "ГБ", "ТБ" },
