@@ -4,6 +4,17 @@ All notable changes to this project are documented in this file.
 
 The format follows Keep a Changelog and SemVer.
 
+## [Unreleased]
+### Added
+- `FileExplorer.ShowAsync(owner, options)`: a touch file explorer over the application window, for devices without
+  a system one. Table, tiles and two panes; back/forward/up, path bar, places and flash drives, search, sorting,
+  multiple selection, properties and a preview of pictures and text; new folder, rename, delete, copy, move with
+  progress, cancel and a question about files with the same name. Modes: browse, pick a file, pick files, pick a
+  folder. Rights are given per place (`FileExplorerAccess`, read-only by default); links leading out of the allowed
+  places are not followed. Russian and English texts, light and dark, colours are `Fx.*` resources, own `Scale`.
+  A file is written under a temporary name and renamed when complete, so a pulled out flash drive leaves no
+  half-written file under the real name.
+
 ## [12.2.1] - 2026-12-07
 ### Changed
 - Built against Avalonia 12.2.1 (was 12.0.4). The package version now matches the Avalonia version it is built

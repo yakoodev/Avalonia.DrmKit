@@ -51,6 +51,10 @@ with on‑screen keyboard, soft cursor and evdev input.
   - понимает EN/RU, Caps, спец‑клавиши (`Backspace`, `Enter`, `Space`, и т.д.);
   - не крадёт фокус у `TextBox`, работает как продолжение физической клавиатуры.
 
+- **Проводник по файлам** (`FileExplorer.ShowAsync`)
+  - таблица, плитка, две панели, флэшки, поиск, просмотр;
+  - права на каждое место отдельно, по умолчанию только чтение.
+
 - **Софт‑курсор**
   - рисует курсор поверх клиентской области окна;
   - корректно обрабатывает `PointerEntered` / `PointerExited` / `PointerMoved`;
@@ -234,6 +238,30 @@ OnScreenKeyboardStyle.DigitVariant = OnScreenKeyboardDigitVariant.Calculator;   
          osk:OnScreenKeyboardField.CapitalizeWords="True" />   <!-- имя: каждое слово с заглавной -->
 ```
 
+### Проводник по файлам
+
+Свой проводник для устройств, где системного нет: таблица, плитка, две панели, флэшки, копирование с ходом и отменой,
+поиск, просмотр картинок и текста. Открывается поверх окна программы.
+
+```csharp
+using Avalonia.DrmKit.FileExplorer;
+
+var options = new FileExplorerOptions
+{
+    Access = FileExplorerAccess.ReadOnly,                                   // свои папки только смотреть и копировать
+    RemovableAccess = FileExplorerAccess.CreateFolder | FileExplorerAccess.Paste, // на флэшку можно записать
+};
+options.Places.Add(new FileExplorerPlace("Отчёты", "/home/kiosk/reports"));
+await FileExplorer.ShowAsync(this, options);
+
+// Выбор файла: null, если пользователь передумал.
+var files = await FileExplorer.ShowAsync(this, new FileExplorerOptions { Mode = FileExplorerMode.PickFile, Extensions = { ".csv" } });
+```
+
+- `Filter` и `DisplayName`: что показывать и как назвать (например, папку с длинным ключом — датой).
+- `Eject`: как отключить флэшку в вашей системе. Не задано — кнопки «Извлечь» нет.
+- Поля ввода сами вызывают экранную клавиатуру из этого же пакета.
+
 ### Софт‑курсор
 
 `UseDrmSoftCursor()` добавляет в визуальное дерево слой `SoftCursorLayer`.
@@ -314,6 +342,7 @@ It provides the missing input layer you usually get from a windowing system:
 - evdev keyboard (EN/RU, Alt+Shift, CapsLock sync, text input).
 - On‑screen keyboard overlay for `TextBox`; since 12.1.0 with new looks (`OnScreenKeyboardStyle`): phone-like
   letters, calculator / two-row / 4×4 digit pads with a decimal separator.
+- Touch file explorer `FileExplorer.ShowAsync`: table, tiles, two panes, flash drives, copy with progress, search, preview.
 - Soft cursor overlay with auto‑hide and proper hit‑testing.
 - evdev mouse fallback for DRM.
 

@@ -4,6 +4,7 @@ Helpers for running **Avalonia** apps directly on **Linux DRM/Framebuffer** (kio
 
 - evdev **keyboard**: EN/RU, Alt+Shift, CapsLock, text input into focused control;
 - **on‑screen keyboard overlay** (`KeyboardOverlay`) for touch UI;
+- **touch file explorer** (`FileExplorer.ShowAsync`): table, tiles, two panes, flash drives, copy with progress;
 - **soft cursor** overlay with auto‑hide and proper pointer over events;
 - **evdev mouse fallback** for DRM when there is no windowing system;
 - `SmartPlatform` — runtime switch: DRM ↔ desktop with CLI options.
