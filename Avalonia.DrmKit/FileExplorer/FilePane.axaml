@@ -1,0 +1,76 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:fx="clr-namespace:Avalonia.DrmKit.FileExplorer"
+             x:Class="Avalonia.DrmKit.FileExplorer.FilePane"
+             x:ClassModifier="internal"
+             Focusable="True" FocusAdorner="{x:Null}">
+  <UserControl.Resources>
+    <DataTemplate x:Key="RowTemplate" x:DataType="fx:FileItem">
+      <Border Classes="fx-row" Classes.sel="{Binding IsSelected}" Classes.cur="{Binding IsCurrent}" Classes.cut="{Binding IsCut}" Height="50">
+        <Grid ColumnDefinitions="50,38,*,Auto,Auto,Auto">
+          <Border Classes="fx-check" Background="Transparent">
+            <Border Classes="fx-box"><fx:FxIcon Glyph="Check" Width="18" Height="18"/></Border>
+          </Border>
+          <fx:FxIcon Grid.Column="1" Classes="fx-kind" Classes.folder="{Binding IsFolder}" Glyph="{Binding Glyph}" Width="24" Height="24" HorizontalAlignment="Left"/>
+          <StackPanel Grid.Column="2" VerticalAlignment="Center" Margin="0,0,10,0">
+            <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis"/>
+            <TextBlock Classes="fx-dim fx-small" Text="{Binding Location}" IsVisible="{Binding HasLocation}" TextTrimming="PrefixCharacterEllipsis"/>
+          </StackPanel>
+          <TextBlock Grid.Column="3" Classes="fx-dim" Width="170" Text="{Binding ModifiedText}" IsVisible="{Binding $parent[fx:FilePane].ShowDate}" VerticalAlignment="Center"/>
+          <TextBlock Grid.Column="4" Classes="fx-dim" Width="160" Text="{Binding TypeText}" IsVisible="{Binding $parent[fx:FilePane].ShowType}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+          <TextBlock Grid.Column="5" Classes="fx-dim" Width="80" Margin="0,0,14,0" Text="{Binding SizeText}" TextAlignment="Right" VerticalAlignment="Center"/>
+        </Grid>
+      </Border>
+    </DataTemplate>
+
+    <DataTemplate x:Key="TileTemplate" x:DataType="fx:FileItem">
+      <Border Classes="fx-tile" Classes.sel="{Binding IsSelected}" Classes.cur="{Binding IsCurrent}" Classes.cut="{Binding IsCut}"
+              Width="{Binding $parent[fx:FilePane].TileWidth}" Height="136">
+        <Panel>
+          <Border Classes="fx-check" Background="Transparent" Width="46" Height="46" HorizontalAlignment="Left" VerticalAlignment="Top">
+            <Border Classes="fx-box"><fx:FxIcon Glyph="Check" Width="18" Height="18"/></Border>
+          </Border>
+          <StackPanel VerticalAlignment="Top" Margin="8,18,8,0" Spacing="6">
+            <fx:FxIcon Classes="fx-kind" Classes.folder="{Binding IsFolder}" Glyph="{Binding Glyph}" Width="46" Height="46" HorizontalAlignment="Center"/>
+            <TextBlock Classes="fx-small" Text="{Binding Name}" TextAlignment="Center" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis"/>
+          </StackPanel>
+        </Panel>
+      </Border>
+    </DataTemplate>
+
+    <DataTemplate x:Key="TileRowTemplate" x:DataType="fx:FileItemRow">
+      <ItemsControl ItemsSource="{Binding Items}" ItemTemplate="{StaticResource TileTemplate}">
+        <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+      </ItemsControl>
+    </DataTemplate>
+  </UserControl.Resources>
+
+  <Border x:Name="Frame" Classes="fx-box-panel">
+    <Grid RowDefinitions="Auto,Auto,*">
+      <Button x:Name="PlaceButton" Classes="fx pane-title" IsVisible="False" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Click="OnPlaceClick">
+        <StackPanel Orientation="Horizontal" Spacing="10">
+          <fx:FxIcon x:Name="PlaceIcon" Classes="fx-accent" Glyph="Disk"/>
+          <TextBlock x:Name="PlaceText" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+          <fx:FxIcon Classes="fx-dim-icon" Glyph="ChevronDown" Width="18" Height="18"/>
+        </StackPanel>
+      </Button>
+      <Border Grid.Row="1" x:Name="Header" Classes="fx-header" Height="44">
+        <Grid ColumnDefinitions="50,*,Auto,Auto,Auto">
+          <Button x:Name="HeaderCheck" Classes="fx head" Padding="0" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Click="OnHeaderCheck">
+            <Border Classes="fx-box" x:Name="HeaderBox"><fx:FxIcon Glyph="Check" Width="18" Height="18"/></Border>
+          </Button>
+          <Button x:Name="SortName" Grid.Column="1" Classes="fx head" Click="OnSortClick"/>
+          <Button x:Name="SortModified" Grid.Column="2" Classes="fx head" Width="170" Click="OnSortClick"/>
+          <Button x:Name="SortType" Grid.Column="3" Classes="fx head" Width="160" Click="OnSortClick"/>
+          <Button x:Name="SortSize" Grid.Column="4" Classes="fx head" Width="94" Padding="0,0,14,0" HorizontalContentAlignment="Right" Click="OnSortClick"/>
+        </Grid>
+      </Border>
+      <ScrollViewer x:Name="Scroll" Grid.Row="2" HorizontalScrollBarVisibility="Disabled" Background="Transparent">
+        <ItemsControl x:Name="List">
+          <ItemsControl.ItemsPanel><ItemsPanelTemplate><VirtualizingStackPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+        </ItemsControl>
+      </ScrollViewer>
+      <TextBlock x:Name="EmptyText" Grid.Row="2" Classes="fx-dim" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False" IsVisible="False" TextWrapping="Wrap" TextAlignment="Center" Margin="16"/>
+    </Grid>
+  </Border>
+</UserControl>

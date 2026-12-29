@@ -1,0 +1,269 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:fx="clr-namespace:Avalonia.DrmKit.FileExplorer"
+             xmlns:osk="clr-namespace:Avalonia.DrmKit.OnScreenKeyboard"
+             x:Class="Avalonia.DrmKit.FileExplorer.FileExplorerView"
+             Focusable="True" FocusAdorner="{x:Null}"
+             KeyboardNavigation.TabNavigation="Cycle">
+  <UserControl.Resources>
+    <ResourceDictionary>
+      <!-- Приложение может переопределить любой ключ Fx.* у себя. -->
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="Fx.Background" Color="#FFF6F8FF"/>
+          <SolidColorBrush x:Key="Fx.Panel" Color="#FFFFFFFF"/>
+          <SolidColorBrush x:Key="Fx.Border" Color="#FFDDE3F3"/>
+          <SolidColorBrush x:Key="Fx.Hover" Color="#FFEDF2FF"/>
+          <SolidColorBrush x:Key="Fx.Pressed" Color="#FFE3EAFA"/>
+          <SolidColorBrush x:Key="Fx.Selected" Color="#FFDFF8FD"/>
+          <SolidColorBrush x:Key="Fx.Text" Color="#FF0B0D12"/>
+          <SolidColorBrush x:Key="Fx.Dim" Color="#FF56607A"/>
+          <SolidColorBrush x:Key="Fx.Accent" Color="#FF0B93B4"/>
+          <SolidColorBrush x:Key="Fx.AccentText" Color="#FFFFFFFF"/>
+          <SolidColorBrush x:Key="Fx.Box" Color="#FF9AA6C2"/>
+          <SolidColorBrush x:Key="Fx.Go" Color="#FF9BEFFD"/>
+          <SolidColorBrush x:Key="Fx.GoPressed" Color="#FF6FE2F7"/>
+          <SolidColorBrush x:Key="Fx.GoText" Color="#FF0B0D12"/>
+          <SolidColorBrush x:Key="Fx.Danger" Color="#FFC62F3E"/>
+          <SolidColorBrush x:Key="Fx.DangerText" Color="#FFFFFFFF"/>
+          <SolidColorBrush x:Key="Fx.Shade" Color="#800B0D12"/>
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+          <SolidColorBrush x:Key="Fx.Background" Color="#FF0A0D12"/>
+          <SolidColorBrush x:Key="Fx.Panel" Color="#FF0F141C"/>
+          <SolidColorBrush x:Key="Fx.Border" Color="#FF263243"/>
+          <SolidColorBrush x:Key="Fx.Hover" Color="#FF151D29"/>
+          <SolidColorBrush x:Key="Fx.Pressed" Color="#FF1C2737"/>
+          <SolidColorBrush x:Key="Fx.Selected" Color="#FF10303A"/>
+          <SolidColorBrush x:Key="Fx.Text" Color="#FFE8EDF5"/>
+          <SolidColorBrush x:Key="Fx.Dim" Color="#FF9AA7BD"/>
+          <SolidColorBrush x:Key="Fx.Accent" Color="#FF35D3F5"/>
+          <SolidColorBrush x:Key="Fx.AccentText" Color="#FF07222A"/>
+          <SolidColorBrush x:Key="Fx.Box" Color="#FF5A6B86"/>
+          <SolidColorBrush x:Key="Fx.Go" Color="#FF8EECFF"/>
+          <SolidColorBrush x:Key="Fx.GoPressed" Color="#FF6FE2F7"/>
+          <SolidColorBrush x:Key="Fx.GoText" Color="#FF07222A"/>
+          <SolidColorBrush x:Key="Fx.Danger" Color="#FFE5484D"/>
+          <SolidColorBrush x:Key="Fx.DangerText" Color="#FFFFFFFF"/>
+          <SolidColorBrush x:Key="Fx.Shade" Color="#99000000"/>
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+    </ResourceDictionary>
+  </UserControl.Resources>
+
+  <UserControl.Styles>
+    <Style Selector="TextBlock">
+      <Setter Property="FontSize" Value="18"/>
+    </Style>
+    <Style Selector="TextBlock.fx-small"><Setter Property="FontSize" Value="15"/></Style>
+    <Style Selector="TextBlock.fx-dim"><Setter Property="Foreground" Value="{DynamicResource Fx.Dim}"/></Style>
+    <Style Selector="TextBlock.fx-title">
+      <Setter Property="FontSize" Value="24"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+    <Style Selector="TextBlock.fx-error"><Setter Property="Foreground" Value="{DynamicResource Fx.Danger}"/></Style>
+    <Style Selector="fx|FxIcon.fx-accent"><Setter Property="TextElement.Foreground" Value="{DynamicResource Fx.Accent}"/></Style>
+    <Style Selector="fx|FxIcon.fx-dim-icon"><Setter Property="TextElement.Foreground" Value="{DynamicResource Fx.Dim}"/></Style>
+    <Style Selector="fx|FxIcon.fx-kind"><Setter Property="TextElement.Foreground" Value="{DynamicResource Fx.Dim}"/></Style>
+    <Style Selector="fx|FxIcon.fx-kind.folder"><Setter Property="TextElement.Foreground" Value="{DynamicResource Fx.Accent}"/></Style>
+
+    <!-- Свой шаблон: стили кнопок приложения и темы сюда не доходят. -->
+    <Style Selector="Button.fx">
+      <Setter Property="MinHeight" Value="48"/>
+      <Setter Property="MinWidth" Value="0"/>
+      <Setter Property="Margin" Value="0"/>
+      <Setter Property="Padding" Value="13,0"/>
+      <Setter Property="FontSize" Value="18"/>
+      <Setter Property="FontWeight" Value="Normal"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderBrush" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="10"/>
+      <Setter Property="Foreground" Value="{DynamicResource Fx.Text}"/>
+      <Setter Property="HorizontalContentAlignment" Value="Center"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="RenderTransform" Value="{x:Null}"/>
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border x:Name="Back" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}">
+            <ContentPresenter x:Name="PART_ContentPresenter" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
+                              Padding="{TemplateBinding Padding}" TextElement.Foreground="{TemplateBinding Foreground}"
+                              HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                              VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"/>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+    <!-- Тема красит сам текст кнопки при наведении и в неактивной; здесь цвет один на все состояния. -->
+    <Style Selector="Button.fx /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="Transparent"/><Setter Property="BorderBrush" Value="Transparent"/>
+      <Setter Property="TextElement.Foreground" Value="{DynamicResource Fx.Text}"/>
+    </Style>
+    <Style Selector="Button.fx.head /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="TextElement.Foreground" Value="{DynamicResource Fx.Dim}"/></Style>
+    <Style Selector="Button.fx.go /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="TextElement.Foreground" Value="{DynamicResource Fx.GoText}"/></Style>
+    <Style Selector="Button.fx.danger /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="TextElement.Foreground" Value="{DynamicResource Fx.DangerText}"/></Style>
+    <Style Selector="Button.fx:pointerover /template/ Border#Back"><Setter Property="Background" Value="{DynamicResource Fx.Hover}"/></Style>
+    <Style Selector="Button.fx.on /template/ Border#Back"><Setter Property="Background" Value="{DynamicResource Fx.Selected}"/></Style>
+    <Style Selector="Button.fx:pressed /template/ Border#Back"><Setter Property="Background" Value="{DynamicResource Fx.Pressed}"/></Style>
+    <Style Selector="Button.fx:focus-visible /template/ Border#Back"><Setter Property="BorderBrush" Value="{DynamicResource Fx.Accent}"/></Style>
+    <Style Selector="Button.fx:disabled"><Setter Property="Opacity" Value="0.35"/></Style>
+    <Style Selector="Button.fx.sq"><Setter Property="Width" Value="48"/><Setter Property="Padding" Value="0"/></Style>
+    <Style Selector="Button.fx.framed"><Setter Property="BorderBrush" Value="{DynamicResource Fx.Border}"/><Setter Property="Background" Value="{DynamicResource Fx.Panel}"/></Style>
+    <Style Selector="Button.fx.head">
+      <Setter Property="MinHeight" Value="44"/><Setter Property="Padding" Value="0"/><Setter Property="CornerRadius" Value="0"/>
+      <Setter Property="FontWeight" Value="SemiBold"/><Setter Property="HorizontalAlignment" Value="Stretch"/>
+      <Setter Property="HorizontalContentAlignment" Value="Left"/><Setter Property="Foreground" Value="{DynamicResource Fx.Dim}"/>
+    </Style>
+    <Style Selector="Button.fx.pane-title"><Setter Property="CornerRadius" Value="11,11,0,0"/></Style>
+    <Style Selector="Button.fx.menu">
+      <Setter Property="HorizontalAlignment" Value="Stretch"/><Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+      <Setter Property="CornerRadius" Value="8"/>
+    </Style>
+    <Style Selector="Button.fx.wide">
+      <Setter Property="MinHeight" Value="54"/><Setter Property="MinWidth" Value="130"/><Setter Property="Padding" Value="20,0"/>
+      <Setter Property="FontWeight" Value="SemiBold"/><Setter Property="BorderBrush" Value="{DynamicResource Fx.Border}"/>
+    </Style>
+    <Style Selector="Button.fx.go"><Setter Property="Foreground" Value="{DynamicResource Fx.GoText}"/></Style>
+    <Style Selector="Button.fx.go /template/ Border#Back"><Setter Property="Background" Value="{DynamicResource Fx.Go}"/><Setter Property="BorderBrush" Value="{DynamicResource Fx.Go}"/></Style>
+    <Style Selector="Button.fx.go:pressed /template/ Border#Back"><Setter Property="Background" Value="{DynamicResource Fx.GoPressed}"/></Style>
+    <Style Selector="Button.fx.danger"><Setter Property="Foreground" Value="{DynamicResource Fx.DangerText}"/></Style>
+    <Style Selector="Button.fx.danger /template/ Border#Back"><Setter Property="Background" Value="{DynamicResource Fx.Danger}"/><Setter Property="BorderBrush" Value="{DynamicResource Fx.Danger}"/></Style>
+    <Style Selector="Button.fx.go:focus-visible /template/ Border#Back, Button.fx.danger:focus-visible /template/ Border#Back"><Setter Property="BorderBrush" Value="{DynamicResource Fx.Text}"/></Style>
+
+    <Style Selector="Border.fx-box-panel">
+      <Setter Property="Background" Value="{DynamicResource Fx.Panel}"/><Setter Property="BorderBrush" Value="{DynamicResource Fx.Border}"/>
+      <Setter Property="BorderThickness" Value="1"/><Setter Property="CornerRadius" Value="12"/><Setter Property="ClipToBounds" Value="True"/>
+    </Style>
+    <Style Selector="Border.fx-box-panel.active"><Setter Property="BorderBrush" Value="{DynamicResource Fx.Accent}"/></Style>
+    <Style Selector="Border.fx-header"><Setter Property="BorderBrush" Value="{DynamicResource Fx.Border}"/><Setter Property="BorderThickness" Value="0,0,0,1"/></Style>
+
+    <Style Selector="Border.fx-row">
+      <Setter Property="Background" Value="Transparent"/><Setter Property="BorderBrush" Value="{DynamicResource Fx.Border}"/><Setter Property="BorderThickness" Value="0,0,0,1"/>
+    </Style>
+    <Style Selector="Border.fx-tile">
+      <Setter Property="Background" Value="Transparent"/><Setter Property="BorderBrush" Value="Transparent"/><Setter Property="BorderThickness" Value="1"/><Setter Property="CornerRadius" Value="10"/>
+    </Style>
+    <Style Selector="Border.fx-row:pointerover, Border.fx-tile:pointerover"><Setter Property="Background" Value="{DynamicResource Fx.Hover}"/></Style>
+    <Style Selector="Border.fx-row.sel, Border.fx-tile.sel"><Setter Property="Background" Value="{DynamicResource Fx.Selected}"/></Style>
+    <Style Selector="Border.fx-row.cur, Border.fx-tile.cur"><Setter Property="BorderBrush" Value="{DynamicResource Fx.Accent}"/></Style>
+    <Style Selector="Border.fx-row.cut, Border.fx-tile.cut"><Setter Property="Opacity" Value="0.5"/></Style>
+
+    <Style Selector="Border.fx-box">
+      <Setter Property="Width" Value="24"/><Setter Property="Height" Value="24"/><Setter Property="Margin" Value="10,0,0,0"/>
+      <Setter Property="HorizontalAlignment" Value="Left"/><Setter Property="VerticalAlignment" Value="Center"/>
+      <Setter Property="CornerRadius" Value="6"/><Setter Property="BorderThickness" Value="2"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource Fx.Box}"/><Setter Property="TextElement.Foreground" Value="{DynamicResource Fx.AccentText}"/>
+    </Style>
+    <Style Selector="Border.fx-box > fx|FxIcon"><Setter Property="IsVisible" Value="False"/></Style>
+    <Style Selector="Border.sel Border.fx-box, Border.fx-box.on"><Setter Property="Background" Value="{DynamicResource Fx.Accent}"/><Setter Property="BorderBrush" Value="{DynamicResource Fx.Accent}"/></Style>
+    <Style Selector="Border.sel Border.fx-box > fx|FxIcon, Border.fx-box.on > fx|FxIcon"><Setter Property="IsVisible" Value="True"/></Style>
+
+    <Style Selector="Border.fx-meter"><Setter Property="Height" Value="5"/><Setter Property="CornerRadius" Value="3"/><Setter Property="Background" Value="{DynamicResource Fx.Border}"/><Setter Property="ClipToBounds" Value="True"/></Style>
+    <Style Selector="Border.fx-fill"><Setter Property="HorizontalAlignment" Value="Left"/><Setter Property="CornerRadius" Value="3"/><Setter Property="Background" Value="{DynamicResource Fx.Accent}"/></Style>
+    <Style Selector="Border.fx-card">
+      <Setter Property="Background" Value="{DynamicResource Fx.Panel}"/><Setter Property="BorderBrush" Value="{DynamicResource Fx.Border}"/>
+      <Setter Property="BorderThickness" Value="1"/><Setter Property="CornerRadius" Value="14"/><Setter Property="BoxShadow" Value="0 12 32 0 #50000000"/>
+    </Style>
+    <Style Selector="Border.fx-sep"><Setter Property="Width" Value="1"/><Setter Property="Height" Value="28"/><Setter Property="Margin" Value="4,0"/><Setter Property="Background" Value="{DynamicResource Fx.Border}"/></Style>
+  </UserControl.Styles>
+
+  <LayoutTransformControl x:Name="Scaler">
+    <Panel x:Name="Space" Background="{DynamicResource Fx.Background}" TextElement.Foreground="{DynamicResource Fx.Text}">
+      <Grid x:Name="Main" RowDefinitions="Auto,Auto,*,Auto">
+        <Grid x:Name="TopBar" ColumnDefinitions="Auto,Auto,Auto,*,Auto,Auto" ColumnSpacing="8" Margin="12,10,12,0">
+          <Button x:Name="BackButton" Classes="fx sq" Click="OnBack"><fx:FxIcon Glyph="Back"/></Button>
+          <Button x:Name="ForwardButton" Grid.Column="1" Classes="fx sq" Click="OnForward"><fx:FxIcon Glyph="Forward"/></Button>
+          <Button x:Name="UpButton" Grid.Column="2" Classes="fx sq" Click="OnUp"><fx:FxIcon Glyph="Up"/></Button>
+          <Border Grid.Column="3" Classes="fx-box-panel" CornerRadius="10" Height="48">
+            <Grid ColumnDefinitions="Auto,*">
+              <Button x:Name="PlacesButton" Classes="fx sq" MinHeight="46" Click="OnPlaces"><fx:FxIcon Classes="fx-accent" Glyph="Home"/></Button>
+              <ScrollViewer x:Name="CrumbScroll" Grid.Column="1" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled">
+                <StackPanel x:Name="Crumbs" Orientation="Horizontal"/>
+              </ScrollViewer>
+            </Grid>
+          </Border>
+          <Panel Grid.Column="4" x:Name="SearchHost" Width="250">
+            <TextBox x:Name="SearchBox" Height="48" MinHeight="48" FontSize="18" Padding="44,0,6,0" CornerRadius="10" VerticalContentAlignment="Center"
+                     Foreground="{DynamicResource Fx.Text}" Background="{DynamicResource Fx.Panel}" BorderBrush="{DynamicResource Fx.Border}" BorderThickness="1"
+                     osk:KeyboardOverlay.IsEnabled="True"/>
+            <fx:FxIcon Classes="fx-dim-icon" Glyph="Search" HorizontalAlignment="Left" Margin="12,0,0,0" IsHitTestVisible="False"/>
+            <Button x:Name="SearchClear" Classes="fx sq" Width="40" HorizontalAlignment="Right" IsVisible="False" Click="OnSearchClear"><fx:FxIcon Glyph="Close" Width="18" Height="18"/></Button>
+          </Panel>
+          <Button x:Name="CloseButton" Grid.Column="5" Classes="fx sq" Click="OnClose"><fx:FxIcon Glyph="Close"/></Button>
+        </Grid>
+
+        <Grid x:Name="ToolBar" Grid.Row="1" ColumnDefinitions="*,Auto" Margin="12,8,12,0">
+          <StackPanel Orientation="Horizontal" Spacing="6">
+            <Button x:Name="NewFolderButton" Classes="fx" Click="OnNewFolder"><StackPanel Orientation="Horizontal" Spacing="9"><fx:FxIcon Glyph="FolderAdd"/><TextBlock x:Name="NewFolderText" VerticalAlignment="Center"/></StackPanel></Button>
+            <Border x:Name="Sep1" Classes="fx-sep"/>
+            <Button x:Name="CutButton" Classes="fx sq" Click="OnCut"><fx:FxIcon Glyph="Cut"/></Button>
+            <Button x:Name="CopyButton" Classes="fx" Click="OnCopy"><StackPanel Orientation="Horizontal" Spacing="9"><fx:FxIcon Glyph="Copy"/><TextBlock x:Name="CopyText" VerticalAlignment="Center"/></StackPanel></Button>
+            <Button x:Name="PasteButton" Classes="fx" Click="OnPaste"><StackPanel Orientation="Horizontal" Spacing="9"><fx:FxIcon Glyph="Paste"/><TextBlock x:Name="PasteText" VerticalAlignment="Center"/></StackPanel></Button>
+            <Button x:Name="RenameButton" Classes="fx sq" Click="OnRename"><fx:FxIcon Glyph="Rename"/></Button>
+            <Button x:Name="DeleteButton" Classes="fx sq" Click="OnDelete"><fx:FxIcon Glyph="Delete"/></Button>
+            <Border x:Name="Sep2" Classes="fx-sep"/>
+            <Button x:Name="InfoButton" Classes="fx sq" Click="OnInfo"><fx:FxIcon Glyph="Info"/></Button>
+          </StackPanel>
+          <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6">
+            <Button x:Name="SortButton" Classes="fx framed" Click="OnSort"><StackPanel Orientation="Horizontal" Spacing="9"><TextBlock x:Name="SortText" VerticalAlignment="Center"/><fx:FxIcon x:Name="SortIcon" Classes="fx-dim-icon" Glyph="ChevronDown" Width="18" Height="18"/></StackPanel></Button>
+            <Button x:Name="TableButton" Classes="fx sq" Click="OnTable"><fx:FxIcon Glyph="List"/></Button>
+            <Button x:Name="TilesButton" Classes="fx sq" Click="OnTiles"><fx:FxIcon Glyph="Tiles"/></Button>
+            <Button x:Name="TwoPanesButton" Classes="fx sq" Click="OnTwoPanes"><fx:FxIcon Glyph="TwoPanes"/></Button>
+          </StackPanel>
+        </Grid>
+
+        <Grid x:Name="Body" Grid.Row="2" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10" Margin="12,10">
+          <Border x:Name="Side" Classes="fx-box-panel" Width="230">
+            <ScrollViewer><StackPanel x:Name="SideList" Margin="8" Spacing="2"/></ScrollViewer>
+          </Border>
+          <Grid x:Name="PaneGrid" Grid.Column="1" ColumnDefinitions="*" ColumnSpacing="10">
+            <fx:FilePane x:Name="First" x:FieldModifier="internal"/>
+            <fx:FilePane x:Name="Second" x:FieldModifier="internal" Grid.Column="1" IsVisible="False"/>
+          </Grid>
+          <Border x:Name="Preview" Grid.Column="2" Classes="fx-box-panel" Width="240" IsVisible="False">
+            <Grid RowDefinitions="Auto,*" Margin="14" RowSpacing="12">
+              <Button x:Name="PreviewButton" Classes="fx framed" Padding="8" MinHeight="0" Height="150" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" ClipToBounds="True" Click="OnPreviewClick">
+                <ContentControl x:Name="PreviewContent" ClipToBounds="True"/>
+              </Button>
+              <StackPanel Grid.Row="1" x:Name="PreviewInfo" Spacing="8"/>
+            </Grid>
+          </Border>
+        </Grid>
+
+        <Border Grid.Row="3" x:Name="StatusBar" BorderBrush="{DynamicResource Fx.Border}" BorderThickness="0,1,0,0" Padding="16,0">
+          <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="18" MinHeight="38">
+            <TextBlock x:Name="CountText" Classes="fx-dim fx-small" VerticalAlignment="Center"/>
+            <TextBlock x:Name="SelectionText" Grid.Column="1" Classes="fx-dim fx-small" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+            <TextBlock x:Name="SpaceText" Grid.Column="2" Classes="fx-dim fx-small" VerticalAlignment="Center"/>
+            <Button x:Name="ChooseButton" Grid.Column="3" Classes="fx wide go" Margin="0,8" IsVisible="False" Click="OnChoose"/>
+          </Grid>
+        </Border>
+      </Grid>
+
+      <Border x:Name="Toast" Classes="fx-card" Width="410" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,22,52" Padding="16,12" IsVisible="False">
+        <StackPanel Spacing="8">
+          <Grid ColumnDefinitions="*,Auto">
+            <TextBlock x:Name="ToastTitle" FontWeight="SemiBold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+            <Button x:Name="ToastClose" Grid.Column="1" Classes="fx sq" Margin="0,-6,-10,-6" Click="OnToastClose"><fx:FxIcon Classes="fx-dim-icon" Glyph="Close"/></Button>
+          </Grid>
+          <TextBlock x:Name="ToastText" Classes="fx-dim fx-small" TextTrimming="CharacterEllipsis"/>
+          <Border x:Name="ToastMeter" Classes="fx-meter"><Border x:Name="ToastFill" Classes="fx-fill" Width="0"/></Border>
+        </StackPanel>
+      </Border>
+
+      <Panel x:Name="MenuLayer" IsVisible="False" Background="Transparent" PointerPressed="OnMenuLayerPressed">
+        <Border x:Name="MenuCard" Classes="fx-card" HorizontalAlignment="Left" VerticalAlignment="Top" Padding="6" MinWidth="280" MaxWidth="420">
+          <ScrollViewer><StackPanel x:Name="MenuList"/></ScrollViewer>
+        </Border>
+      </Panel>
+
+      <Panel x:Name="DialogLayer" IsVisible="False" Background="{DynamicResource Fx.Shade}">
+        <Border x:Name="DialogCard" Classes="fx-card" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="24,20" Margin="16" MaxWidth="640" MinWidth="420">
+          <ContentControl x:Name="DialogContent"/>
+        </Border>
+      </Panel>
+    </Panel>
+  </LayoutTransformControl>
+</UserControl>

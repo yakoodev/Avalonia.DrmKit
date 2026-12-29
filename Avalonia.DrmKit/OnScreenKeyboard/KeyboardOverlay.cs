@@ -226,7 +226,7 @@ namespace Avalonia.DrmKit.OnScreenKeyboard
             Console.WriteLine("[DrmKit] KeyboardOverlay: show");
         }
 
-        private static Panel? FindOrCreateOverlayHost(TopLevel tl, TextBox? sourceTextBox)
+        internal static Panel? FindOrCreateOverlayHost(TopLevel tl, TextBox? sourceTextBox)
         {
             _ = sourceTextBox;
 
