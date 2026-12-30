@@ -6,6 +6,9 @@ using Avalonia.Themes.Fluent;
 using Avalonia.DrmKit.Tests;
 
 [assembly: AvaloniaTestApplication(typeof(HeadlessAppBuilder))]
+// Тесты без экрана в соседнем потоке могли первыми обратиться к Dispatcher.UIThread, и запуск приложения для тестов
+// с экраном падал: «a different thread owns it» (сборка на GitHub, 30.12.2026).
+[assembly: Xunit.CollectionBehavior(DisableTestParallelization = true)]
 
 namespace Avalonia.DrmKit.Tests;
 

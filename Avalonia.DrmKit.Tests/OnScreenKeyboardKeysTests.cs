@@ -89,7 +89,7 @@ public sealed class OnScreenKeyboardKeysTests
     }
 
     [Fact]
-    public void TextLayouts_HaveHideUndoAndDone_InsteadOfEnterCancel()
+    public void TextLayouts_HaveHideUndoAndDone_InsteadOfEnterCancel() => HeadlessUi.OnUi(() => // клавиатуры из соседних тестов подписаны на это событие
     {
         foreach (var name in new[] { "en", "ru" })
         {
@@ -99,5 +99,6 @@ public sealed class OnScreenKeyboardKeysTests
             Assert.Contains(OnScreenKeyboardKeys.Cancel, last);
             Assert.Contains(OnScreenKeyboardKeys.Enter, last);
         }
-    }
+        return Task.CompletedTask;
+    });
 }

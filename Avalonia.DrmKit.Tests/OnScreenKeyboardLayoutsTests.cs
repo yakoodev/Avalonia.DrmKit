@@ -289,7 +289,7 @@ public sealed class OnScreenKeyboardLayoutsTests
     }
 
     [Fact]
-    public void Style_ChangeRaisesChanged_SameValueDoesNot()
+    public void Style_ChangeRaisesChanged_SameValueDoesNot() => HeadlessUi.OnUi(() => // клавиатуры из соседних тестов подписаны на это событие
     {
         var saved = (OnScreenKeyboardStyle.DigitVariant, OnScreenKeyboardStyle.DimSeparatorInIntegerFields);
         var raised = 0;
@@ -309,5 +309,6 @@ public sealed class OnScreenKeyboardLayoutsTests
             OnScreenKeyboardStyle.DigitVariant = saved.DigitVariant;
             OnScreenKeyboardStyle.DimSeparatorInIntegerFields = saved.DimSeparatorInIntegerFields;
         }
-    }
+        return Task.CompletedTask;
+    });
 }
