@@ -6,7 +6,7 @@
 
 		<!-- ВАЖНО: PackageId без префикса Avalonia.* -->
 		<PackageId>DrmKit.Avalonia</PackageId>
-		<Version>12.2.2</Version>
+		<Version>12.2.3</Version>
 
 		<Authors>bezdar-yakoo</Authors>
 
@@ -32,6 +32,8 @@
 
 		<PackageIcon>icon.png</PackageIcon>
 		<PackageReleaseNotes>
+			12.2.3: file explorer fixes: symbolic links on the target, moving a
+			file onto itself, the free space check, work left after closing.
 			12.2.2: a touch file explorer, FileExplorer.ShowAsync: table, tiles
 			and two panes, flash drives, search, preview, copy and move with
 			progress and cancel, pick a file or a folder. Built against
