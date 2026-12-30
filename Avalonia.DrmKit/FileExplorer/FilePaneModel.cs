@@ -107,6 +107,9 @@ internal sealed class FilePaneModel
         ItemsChanged?.Invoke();
     }
 
+    /// <summary>The explorer is closed: a search on a slow drive must not go on.</summary>
+    public void StopLoading() => _loading?.Cancel();
+
     /// <summary>Reads the folder again and keeps the selection.</summary>
     public Task ReloadAsync() => LoadAsync();
 
@@ -152,7 +155,7 @@ internal sealed class FilePaneModel
         if (mine.IsCancellationRequested || _loading != mine)
             return;
         Failed = read is null;
-        var old = _all.ToDictionary(i => i.Path);
+        var old = _all.DistinctBy(i => i.Path).ToDictionary(i => i.Path); // a damaged FAT may repeat a name
         _all = read ?? new();
         foreach (var item in _all)
         {

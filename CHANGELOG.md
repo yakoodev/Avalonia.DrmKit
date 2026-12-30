@@ -4,6 +4,13 @@ All notable changes to this project are documented in this file.
 
 The format follows Keep a Changelog and SemVer.
 
+## [Unreleased]
+### Fixed
+- File explorer: moving a file onto itself through a symbolic link with «Replace» no longer deletes it; nothing is
+  written through a link that stands in place of a folder; «not enough space» does not count files that are already
+  there; closing the explorer stops a running search and the polling of drives; a drive that refuses to store the
+  time of a file does not fail the copy; a damaged FAT folder with repeated names can be read again.
+
 ## [12.2.2] - 2026-12-29
 Built against Avalonia 12.2.1, as 12.2.1 was: this is a DrmKit-only release.
 ### Added

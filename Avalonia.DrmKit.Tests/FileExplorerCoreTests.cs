@@ -203,6 +203,37 @@ public sealed class FileExplorerCoreTests : IDisposable
         Assert.Equal("secret", File.ReadAllText(P("outside", "s.txt")));
     }
 
+    /// <summary>Тот же файл виден и через ссылку: «Заменить» при переносе не должно стереть единственную копию.</summary>
+    [Fact]
+    public async Task Moving_a_file_onto_itself_through_a_link_keeps_it()
+    {
+        Put("only", "real", "f.txt"); Put("only", "real", "sub", "g.txt");
+        if (!TryLink(P("link"), P("real"), true))
+            return;
+
+        var file = await Transfer(P("link", "f.txt"), P("real"), move: true, FileConflictChoice.Replace);
+        var folder = await Transfer(P("link", "sub"), P("real"), move: true, FileConflictChoice.Replace);
+
+        Assert.Equal((1, 1), (file.Skipped, folder.Skipped));
+        Assert.Equal("only", File.ReadAllText(P("real", "f.txt")));
+        Assert.Equal("only", File.ReadAllText(P("real", "sub", "g.txt")));
+    }
+
+    /// <summary>На флешке папка с тем же именем — ссылка: через неё писали бы туда, куда нельзя.</summary>
+    [Fact]
+    public async Task Nothing_is_written_through_a_link()
+    {
+        Put("new", "from", "dir", "f.txt");
+        Directory.CreateDirectory(P("to")); Directory.CreateDirectory(P("outside"));
+        if (!TryLink(P("to", "dir"), P("outside"), true))
+            return;
+
+        var result = await Transfer(P("from", "dir"), P("to"));
+
+        Assert.Equal(FileProblem.Link, Assert.Single(result.Errors).Problem);
+        Assert.Empty(Directory.GetFileSystemEntries(P("outside")));
+    }
+
     private FileExplorerOptions Options(FileExplorerAccess access = FileExplorerAccess.ReadOnly)
         => new() { Places = { new FileExplorerPlace("A", P("a")) }, Access = access, Drives = () => Array.Empty<FileExplorerDrive>() };
 

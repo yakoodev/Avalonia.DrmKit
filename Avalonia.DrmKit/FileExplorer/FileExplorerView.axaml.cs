@@ -86,6 +86,8 @@ public sealed partial class FileExplorerView : UserControl
         _started = true;
         Focus();
         await ReadDrivesAsync().ConfigureAwait(true);
+        if (_life.IsCancellationRequested)
+            return; // closed while a slow drive was answering
         _drivesTimer.Start();
         if (_options.StartPath is not { } start || !await First.Model.OpenAsync(start).ConfigureAwait(true))
             await OpenDefaultAsync(First).ConfigureAwait(true);
@@ -101,6 +103,8 @@ public sealed partial class FileExplorerView : UserControl
         _operation?.Cancel();
         _drivesTimer.Stop();
         _searchTimer.Stop();
+        foreach (var pane in Panes)
+            pane.Model.StopLoading();
         foreach (var watcher in _watchers.Values)
             watcher.Dispose();
         _watchers.Clear();

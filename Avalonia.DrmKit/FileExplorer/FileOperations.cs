@@ -67,9 +67,10 @@ internal sealed class FileOperations
                 Measure(source);
 
             // Moving inside one disk writes nothing.
-            if (!(move && sources.All(s => SameDisk(s, folder))) && FreeSpace(folder) is { } free && free < _totalBytes)
+            if (!(move && sources.All(s => SameDisk(s, folder))) && FreeSpace(folder) is { } free && free < _totalBytes
+                && sources.Sum(s => Needed(s, Path.Combine(folder, Path.GetFileName(Path.TrimEndingDirectorySeparator(s))))) is var needed && free < needed)
             {
-                _result.Errors.Add(new FileError(folder, FileProblem.NoSpace, (_totalBytes - free).ToString(System.Globalization.CultureInfo.InvariantCulture)));
+                _result.Errors.Add(new FileError(folder, FileProblem.NoSpace, (needed - free).ToString(System.Globalization.CultureInfo.InvariantCulture)));
                 return _result;
             }
 
@@ -96,7 +97,8 @@ internal sealed class FileOperations
             return;
         }
 
-        if (FileAccessRules.Same(source, target))
+        // The same file may be reached through a link: replacing it with itself and removing the source would lose it.
+        if (FileAccessRules.Same(source, target) || Exists(target) && FileAccessRules.Same(FileAccessRules.RealPath(source), FileAccessRules.RealPath(target)))
         {
             if (move)
             {
@@ -128,6 +130,13 @@ internal sealed class FileOperations
     /// <summary>Copies a folder into place, merging with the one already there. Returns the new path, or <c>null</c>.</summary>
     private async Task<string?> TransferFolder(string source, string target, bool move)
     {
+        // Writing through a link would leave the folders the user may write to.
+        if (IsLink(target))
+        {
+            Fail(target, FileProblem.Link);
+            return null;
+        }
+
         if (File.Exists(target))
         {
             Fail(source, FileProblem.FolderAndFile);
@@ -215,7 +224,7 @@ internal sealed class FileOperations
             try
             {
                 Copy(source, part);
-                File.SetLastWriteTimeUtc(part, File.GetLastWriteTimeUtc(source));
+                Try(part, () => File.SetLastWriteTimeUtc(part, File.GetLastWriteTimeUtc(source)), quiet: true);
                 File.Move(part, target, overwrite: true);
             }
             catch
@@ -312,6 +321,23 @@ internal sealed class FileOperations
         Try(path, () => children = Directory.GetFileSystemEntries(path), quiet: true);
         foreach (var child in children)
             Measure(child);
+    }
+
+    /// <summary>How much the disk really has to give: a file that is already there takes its place again.</summary>
+    private long Needed(string source, string target)
+    {
+        _ct.ThrowIfCancellationRequested();
+        long needed = 0;
+        Try(source, () =>
+        {
+            if (IsLink(source))
+                return;
+            if (Directory.Exists(source))
+                needed = Directory.GetFileSystemEntries(source).Sum(child => Needed(child, Path.Combine(target, Path.GetFileName(child))));
+            else
+                needed = Math.Max(0, new FileInfo(source).Length - (File.Exists(target) ? new FileInfo(target).Length : 0));
+        }, quiet: true);
+        return needed;
     }
 
     private void Step(string path, int items, long bytes = 0)
